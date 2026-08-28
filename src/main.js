@@ -116,6 +116,12 @@ async function loadNextPage() {
         });
     } finally {
         hideLoader();
+
+        scrollBy({
+            top: 400,
+            left: 0,
+            behavior: "smooth"
+        });
     }
     
 }
