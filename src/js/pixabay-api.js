@@ -14,8 +14,10 @@ export default function getImagesByQuery(query) {
             // тип зображення.Потрібні тільки фотографії, тому постав значення photo.
             orientation: 'horizontal',
             // орієнтація фотографії.Постав значення horizontal.
-            safesearch: true
-            // фільтр за віком.Постав значення true.
+            safesearch: true,
+                // фільтр за віком.Постав значення true.
+            page: 1,
+            per_page: 15
         }
     })
         .then(response => response.data);
