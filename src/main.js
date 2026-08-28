@@ -67,7 +67,17 @@ async function searchImages(evt) {
         let pagesTotal = Math.ceil(data.totalHits / 15);
         if (currentPage < pagesTotal) {
         showLoadMoreButton();
-    }
+        } else {
+             iziToast.show({
+                message: "We're sorry, but you've reached the end of search results.",
+                backgroundColor: 'blue',
+                messageColor: 'white',
+                progressBarColor: 'white',
+                position: 'topRight',
+                timeout: 8000,
+                closeOnClick: true
+            });
+        }
 
         console.log(data);
         
@@ -93,6 +103,8 @@ async function loadNextPage() {
     showLoader();
 
     try {
+        hideLoadMoreButton();
+
         currentPage += 1;
 
         const data = await getImagesByQuery(currentQuery, currentPage);
@@ -100,10 +112,23 @@ async function loadNextPage() {
         createGallery(data.hits);
 
         let pagesTotal = Math.ceil(data.totalHits / 15);
-        if (currentPage >= pagesTotal) {
-            hideLoadMoreButton();
-    }
+        if (currentPage < pagesTotal) {
+            showLoadMoreButton();
 
+            
+        } else {
+            hideLoadMoreButton();
+
+            iziToast.show({
+                message: "We're sorry, but you've reached the end of search results.",
+                backgroundColor: 'blue',
+                messageColor: 'white',
+                progressBarColor: 'white',
+                position: 'topRight',
+                timeout: 8000,
+                closeOnClick: true
+            });
+        }
     } catch (error) {
         iziToast.error({
             message: error.message,
@@ -117,10 +142,13 @@ async function loadNextPage() {
     } finally {
         hideLoader();
 
-        scrollBy({
-            top: 400,
-            left: 0,
-            behavior: "smooth"
+        const { height } = document
+        .querySelector('.gallery-item')
+        .getBoundingClientRect();
+
+        window.scrollBy({
+        top: height * 2,
+        behavior: 'smooth',
         });
     }
     
