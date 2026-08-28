@@ -103,16 +103,11 @@ main {
   }
 }
 
-.is-visible {
-  display: flex;
-}
-
 /* Gallery styles */
 
 .gallery {
   display: flex;
   flex-wrap: wrap;
-  align-self: center;
   gap: 24px;
 }
 
@@ -145,4 +140,35 @@ main {
   line-height: 2;
   letter-spacing: 0.04em;
   color: #2e2f42;
+}
+
+/* Load button */
+
+.load-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  align-self: center;
+  gap: 10px;
+
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  margin-bottom: 44px;
+  width: 125px;
+  height: 40px;
+
+  background-color: #4e75ff;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+/* Is visible */
+
+.is-visible {
+  display: flex;
 }

@@ -2,7 +2,7 @@
 
 import axios from "axios";
 
-export default async function getImagesByQuery(query) {
+export default async function getImagesByQuery(query, page = 1) {
     const response = await axios
         .get('https://pixabay.com/api/', {
         params: {
@@ -16,7 +16,7 @@ export default async function getImagesByQuery(query) {
             // орієнтація фотографії.Постав значення horizontal.
             safesearch: true,
                 // фільтр за віком.Постав значення true.
-            page: 1,
+            page: page,
             per_page: 15
         }
     })

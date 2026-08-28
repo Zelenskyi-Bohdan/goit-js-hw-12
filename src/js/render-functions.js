@@ -11,7 +11,7 @@ const lightbox = new SimpleLightbox('.gallery a', {
 });
             
 export function createGallery(images) {
-    gallery.innerHTML = images
+    gallery.insertAdjacentHTML('beforeend', images
         .map(image => `
         <li class="gallery-item">
             <a class="gallery-link" href="${image.largeImageURL}">
@@ -38,7 +38,7 @@ export function createGallery(images) {
             </div>
         </li>
             `)
-        .join('');
+        .join(''));
     
     lightbox.refresh();
 }
@@ -55,4 +55,16 @@ export function showLoader() {
 
 export function hideLoader() {
      loader.classList.remove('is-visible');
+}
+
+// Load next page button
+
+export const loadButton = document.querySelector('.load-btn');
+
+export function showLoadMoreButton() {
+    loadButton.classList.add('is-visible');
+}
+
+export function hideLoadMoreButton() {
+    loadButton.classList.remove('is-visible');
 }
